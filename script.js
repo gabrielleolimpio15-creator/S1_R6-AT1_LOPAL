@@ -41,16 +41,21 @@ for (let i = 0; i < 5; i++) {
 
 
 
-let mensagem = "=== Produtos ===\n\n";
+let produtoCaro = produtos[0];
 
-
-for (let i = 0; i < produtos.length; i++) {
-    mensagem += "Nome do produto: "+produtos[i].produtoNome + "\n";
-    mensagem += "Preço do produto: "+produtos[i].produtoPreco + "\n";
-    mensagem += "------------------------\n";
-    soma += produtos[i].produtoPreco;
-
-
+for (let i = 1; i < produtos.length; i++) {
+    if (produtos[i].produtoPreco > produtoMaisCaro.produtoPreco) {
+        produtoMaisCaro = produtos[i];
+    }
 }
-mensagem += "Soma dos preços: R$" + soma.toFixed(2) + "\n";
-alert(mensagem);
+
+let produtoBarato = produtos[0];
+
+for (let i = 1; i < produtos.length; i++) {
+    if (produtos[i].produtoPreco < produtoMaisBarato.produtoPreco) {
+        produtoMaisBarato = produtos[i];
+    }
+}
+
+alert("O produto mais caro é: " + produtoCaro.produtoNome + " com o preço de R$" + produtoCaro.produtoPreco);
+alert("O produto mais barato é: " + produtoBarato.produtoNome + " com o preço de R$" + produtoBarato.produtoPreco);
